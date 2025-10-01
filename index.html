@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Text to HTML by SWC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..900&family=Poppins:wght@300;400;600;800&family=Merriweather:ital,wght@0,300;0,700;1,300;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <div class="bg-anim"></div>
+
+  <main class="shell">
+    <header class="topbar">
+      <h1 class="app-title">Text to HTML <span class="by">by SWC</span></h1>
+      <nav class="links">
+        <a href="#" id="exportBtn" class="btn primary">Export inline HTML</a>
+        <a href="#" id="resetBtn" class="btn ghost">Reset</a>
+      </nav>
+    </header>
+
+    <section class="panel controls" aria-label="Formatting controls">
+      <div class="control-row">
+        <label>Font</label>
+        <select id="fontFamily">
+          <option value="Inter, system-ui, Arial">Inter</option>
+          <option value="Poppins, system-ui, Arial">Poppins</option>
+          <option value="Merriweather, Georgia, serif">Merriweather</option>
+          <option value="system-ui, Arial">System</option>
+        </select>
+        <label>Size</label>
+        <input id="fontSize" type="range" min="10" max="96" value="24">
+        <span id="fontSizeValue" class="value">24 px</span>
+        <label>Weight</label>
+        <select id="fontWeight">
+          <option>300</option>
+          <option selected>400</option>
+          <option>600</option>
+          <option>700</option>
+          <option>800</option>
+          <option>900</option>
+        </select>
+        <button class="btn tiny" data-cmd="bold" title="Bold">B</button>
+        <button class="btn tiny" data-cmd="italic" title="Italic">I</button>
+        <button class="btn tiny" data-cmd="underline" title="Underline">U</button>
+      </div>
+
+      <div class="control-row">
+        <label>Colour</label>
+        <input id="fontColor" type="color" value="#eaf2ff">
+        <label>Background</label>
+        <input id="backColor" type="color" value="#00000000">
+        <label>Align</label>
+        <select id="textAlign">
+          <option>left</option>
+          <option>center</option>
+          <option>right</option>
+          <option>justify</option>
+        </select>
+        <label>Line height</label>
+        <input id="lineHeight" type="range" min="1" max="3" step="0.05" value="1.4">
+        <span id="lineHeightValue" class="value">1.4</span>
+        <label>Letter spacing</label>
+        <input id="letterSpacing" type="range" min="-2" max="10" step="0.1" value="0">
+        <span id="letterSpacingValue" class="value">0 px</span>
+      </div>
+
+      <div class="control-row">
+        <label>Glow</label>
+        <input id="glow" type="range" min="0" max="60" step="1" value="22">
+        <span id="glowValue" class="value">22 px</span>
+
+        <label>Container padding</label>
+        <input id="pad" type="range" min="0" max="48" step="1" value="20">
+        <span id="padValue" class="value">20 px</span>
+
+        <label>Radius</label>
+        <input id="radius" type="range" min="0" max="32" step="1" value="16">
+        <span id="radiusValue" class="value">16 px</span>
+
+        <label>Width</label>
+        <input id="width" type="range" min="360" max="1000" step="10" value="720">
+        <span id="widthValue" class="value">720 px</span>
+      </div>
+
+      <div class="control-row">
+        <button class="btn" id="wrapSelection">Wrap selection</button>
+        <button class="btn" id="clearSelection">Clear selection styles</button>
+        <button class="btn ghost" id="sample1">Glow preset 1</button>
+        <button class="btn ghost" id="sample2">Glow preset 2</button>
+        <button class="btn ghost" id="sample3">Glow preset 3</button>
+      </div>
+    </section>
+
+    <section class="panel stage" aria-label="Editor">
+      <div id="canvasWrapper">
+        <div id="editable" contenteditable="true" spellcheck="false" role="textbox" aria-multiline="true">
+          <p><strong>Double click here</strong> and start typing your content. Select any text and use the controls to style it. When you export, you will get inline HTML ready to paste into your WordPress text block.</p>
+          <p>Tip. Try colour on selection, then adjust glow and line height for that dreamy look.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <small>Made with care. No frameworks required.</small>
+    </footer>
+  </main>
+
+  <dialog id="exportModal">
+    <form method="dialog" class="modal-card">
+      <header>
+        <h3>Your inline HTML</h3>
+        <button id="closeModal" class="btn tiny">Close</button>
+      </header>
+      <textarea id="exportOutput" rows="12" readonly></textarea>
+      <div class="modal-actions">
+        <button id="copyHtml" class="btn primary" type="button">Copy to clipboard</button>
+        <a id="downloadHtml" class="btn" href="#" download="glowtext-by-swc-inline.html">Download .html</a>
+      </div>
+      <p class="note">Everything is inline. You can paste straight into your WordPress code editor.</p>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
