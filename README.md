@@ -17,3 +17,6 @@ Open `index.html` in a browser.
 ## Deploy
 Serve as static files on GitHub Pages or any static host.
 
+## Tool update
+
+Strip pasted formatting while retaining the text and line breaks.

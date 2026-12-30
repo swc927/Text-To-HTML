@@ -278,3 +278,14 @@ resetBtn.addEventListener('click', e => {
 
 // Initialise
 applyContainerStyles();
+
+// Keep plain text
+;(() => {
+  const field = id => document.getElementById(id);
+  const control = field('toolExtra');
+  control.addEventListener('click', () => {
+    const box = field('editable');
+    box.innerText = box.innerText;
+    box.dispatchEvent(new Event('input', {bubbles:true}));
+  });
+})();
